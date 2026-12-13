@@ -122,7 +122,14 @@ app.get('/assets/frame-sample.webm', async (context) => {
     headers: { ...headers, 'Content-Range': `bytes ${start}-${end}/${file.size}` },
   })
 })
-app.use('/assets/*', serveStatic({ root: './dist', mimes: { vtt: 'text/vtt; charset=utf-8' } }))
+app.use('/assets/*', serveStatic({
+  root: './dist',
+  mimes: {
+    m3u8: 'application/vnd.apple.mpegurl',
+    m4s: 'video/iso.segment',
+    vtt: 'text/vtt; charset=utf-8',
+  },
+}))
 app.get('/', serveStatic({ path: './dist/index.html' }))
 
 if (import.meta.main) {

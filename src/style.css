@@ -161,20 +161,34 @@ kbd { display: inline-grid; place-items: center; min-width: 22px; min-height: 22
 .search-keys button:hover { background: #36373a; }
 
 .movie-player { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; background: #050506; color: #f7f4ee; overflow: hidden; }
-.movie-player video { width: 100%; height: calc(100% - 110px); object-fit: contain; }
+.movie-player video { width: 100%; height: 100%; object-fit: contain; }
 .movie-player video::cue { color: #fff5ea; background: #101013e8; }
 .player-header, .player-controls { position: absolute; inset-inline: 0; padding-inline: var(--gutter); }
 .player-header { top: 0; display: flex; align-items: center; gap: 16px; padding-block: 18px 36px; background: linear-gradient(#000d, transparent); }
 .player-header h2 { font-size: clamp(19px, 3vw, 29px); font-weight: 730; line-height: 1.15; }
 .player-label { color: #ffc58e; font-size: 12px; }
+.player-source { color: #d2c8be; font-size: 11px; overflow-wrap: anywhere; }
 .player-controls { bottom: 0; padding-block: 28px 22px; background: linear-gradient(transparent, #080809f0 55%); }
-.player-timeline { display: flex; align-items: center; gap: 11px; margin-bottom: 12px; font-size: 12px; font-variant-numeric: tabular-nums; }
+.player-timeline { display: flex; align-items: center; gap: 11px; margin-bottom: 16px; font-size: 14px; font-variant-numeric: tabular-nums; }
 .player-timeline progress { width: 100%; height: 5px; accent-color: var(--accent); }
-.player-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+.player-transport { display: flex; align-items: center; justify-content: center; gap: clamp(12px, 3vw, 28px); }
+.player-transport button {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 2px;
+  border: 1px solid #ffffff25;
+  border-radius: 50%;
+  background: #272322;
+  color: #fff5ea;
+}
+.player-transport .player-skip { width: 60px; height: 60px; font-size: 12px; font-weight: 700; }
+.player-transport .player-play { width: 76px; height: 76px; background: #fff5ea; color: #241509; }
+.player-transport button:focus-visible { background: var(--accent); color: #241509; }
+.player-buttons { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
 .player-buttons [aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
 @media (max-width: 540px) {
   .main-nav { gap: 6px; flex-wrap: wrap; }
   .main-nav button { font-size: 12px; }
-  .movie-player video { height: calc(100% - 146px); }
   .player-buttons .button { padding-inline: 9px; min-height: 39px; }
 }

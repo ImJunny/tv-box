@@ -231,8 +231,8 @@ export function App() {
         playTrigger.current = trigger
         setPlayerOpen(true)
       }} />}
-      {selected && playerOpen && <MoviePlayer movieTitle={selected.title} source="/assets/frame-sample.webm"
-        captions="/assets/frame-sample.en.vtt" onClose={closePlayer} />}
+      {selected && playerOpen && <MoviePlayer streamUrl="/assets/sample-hls/index.m3u8"
+        fallback={{ source: '/assets/frame-sample.webm', captions: '/assets/frame-sample.en.vtt' }} onClose={closePlayer} />}
     </>
   )
 }
